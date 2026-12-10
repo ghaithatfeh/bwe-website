@@ -37,10 +37,15 @@ export function safeNextPath(next: string | null | undefined, fallback = DEFAULT
 	return next;
 }
 
+export type AuthMode = "signin" | "signup" | "forgot";
+
 export const OTP_LENGTH = 6;
 
 /** Supabase only allows one OTP per number every 60 seconds by default. */
 export const OTP_RESEND_SECONDS = 60;
+
+/** Client-side minimum; Supabase enforces its own (Auth > Providers > Email). */
+export const PASSWORD_MIN_LENGTH = 8;
 
 /**
  * Social providers to show. Enable them in Supabase (Auth > Providers)
@@ -66,6 +71,18 @@ export function authErrorKey(error: AuthError): string {
 			return "tooManyRequests";
 		case "validation_failed":
 			return "invalidPhone";
+		case "invalid_credentials":
+			return "wrongCredentials";
+		// Signed up but never entered the WhatsApp code.
+		case "phone_not_confirmed":
+			return "phoneNotConfirmed";
+		case "user_already_exists":
+		case "phone_exists":
+			return "accountExists";
+		case "weak_password":
+			return "weakPassword";
+		case "same_password":
+			return "samePassword";
 		default:
 			return "genericError";
 	}
