@@ -8,7 +8,6 @@ import CustomHeroSection from "@/components/CustomHeroSection";
 import QuantityStepper from "@/components/cart/QuantityStepper";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useCart } from "@/context/CartContext";
 import { useProducts } from "@/hooks/useProducts";
@@ -20,7 +19,6 @@ import { getColorName, getColorSwatchStyle } from "@/lib/colors";
 import { countryName } from "@/lib/countries";
 import { formatPrice } from "@/lib/price";
 
-const inputClassName = "h-12 bg-white rounded-2xl focus:border-[#ffc85b] focus-visible:ring-0";
 const labelClassName = "text-sm text-gray-600 ms-1";
 
 /** The profile's address line, then "city, country" on its own line. */
@@ -41,7 +39,7 @@ const CartPage = () => {
 	const { user, loading: sessionLoading } = useSession();
 	const userId = user?.id;
 
-	const [form, setForm] = useState({ customer_name: "", address: "", notes: "" });
+	const [form, setForm] = useState({ address: "", notes: "" });
 	const [error, setError] = useState<string | null>(null);
 	const [placing, setPlacing] = useState(false);
 
@@ -56,14 +54,13 @@ const CartPage = () => {
 		if (!userId) return;
 		supabase
 			.from("profiles")
-			.select("first_name, last_name, address, city, country")
+			.select("address, city, country")
 			.eq("id", userId)
 			.single()
 			.then(({ data }) => {
 				if (!data) return;
 				setForm((f) => ({
 					...f,
-					customer_name: f.customer_name || `${data.first_name} ${data.last_name}`.trim(),
 					address: f.address || deliveryAddress(data, locale),
 				}));
 			});
@@ -76,9 +73,8 @@ const CartPage = () => {
 		e.preventDefault();
 		if (!user || items.length === 0) return;
 
-		const customerName = form.customer_name.trim();
 		const address = form.address.trim();
-		if (!customerName || !address) {
+		if (!address) {
 			setError(t("fieldsRequired"));
 			return;
 		}
@@ -86,14 +82,13 @@ const CartPage = () => {
 		setPlacing(true);
 		setError(null);
 		// Prices are looked up by the database; only ids, colors and box counts are
-		// sent. The order gets the account's own phone number.
+		// sent. The order gets the profile name and the account's phone number.
 		const { data: orderId, error } = await supabase.rpc("place_order", {
 			p_items: items.map((item) => ({
 				product_id: item.productId,
 				quantity: item.quantity,
 				color: item.color?.value ?? null,
 			})),
-			p_customer_name: customerName,
 			p_address: address,
 			p_notes: form.notes.trim(),
 		});
@@ -183,20 +178,6 @@ const CartPage = () => {
 		return (
 			<form onSubmit={handleSubmit} className="flex flex-col gap-4">
 				<h2 className="text-xl font-bold text-[#333333]">{t("deliveryDetails")}</h2>
-				<label className="flex flex-col gap-1">
-					<span className={labelClassName}>
-						{t("fullName")}
-						<span className="text-red-500"> *</span>
-					</span>
-					<Input
-						className={inputClassName}
-						value={form.customer_name}
-						onChange={update("customer_name")}
-						autoComplete="name"
-						maxLength={200}
-						required
-					/>
-				</label>
 				<label className="flex flex-col gap-1">
 					<span className={labelClassName}>
 						{t("address")}
