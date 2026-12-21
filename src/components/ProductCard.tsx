@@ -3,6 +3,7 @@
 import { Card } from "@/components/ui/card";
 import { getColorName, getColorSwatchStyle, type ProductColor } from "@/lib/colors";
 import { formatPrice } from "@/lib/price";
+import { cn } from "@/lib/utils";
 import { useLocale, useTranslations } from "next-intl";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import AddToCartButton from "@/components/cart/AddToCartButton";
@@ -51,14 +52,18 @@ const ProductCard = ({
 				{/* Color Options Overlay */}
 				{colors.length > 0 && (
                     // bg-white/90 backdrop-blur-sm shadow-md
-					<div className="absolute -bottom-7 left-1/2 -translate-x-1/2 flex items-center gap-2 px-3 py-2 rounded-full">
+					// The circles straddle the image's bottom edge; the names hang below it.
+					<div className="absolute top-[calc(100%-28px)] left-1/2 -translate-x-1/2 flex items-start gap-1 px-3 py-2">
 						{colors.map((color, index) => (
-							<div
-								key={index}
-								className="w-10 h-10 rounded-full border-2 border-white shadow-sm cursor-pointer hover:scale-110 transition-transform"
-								style={getColorSwatchStyle(color.value)}
-								title={getColorName(color, locale)}
-							/>
+							<div key={index} className="flex flex-col items-center gap-1 w-14">
+								<div
+									className="w-10 h-10 rounded-full border-2 border-white shadow-sm cursor-pointer hover:scale-110 transition-transform"
+									style={getColorSwatchStyle(color.value)}
+								/>
+								<span className="text-[11px] text-[#333333] text-center leading-tight break-words line-clamp-2 w-full">
+									{getColorName(color, locale)}
+								</span>
+							</div>
 						))}
 						{additionalColors > 0 && (
 							<div className="w-10 h-10 rounded-full bg-white border-2 border-gray-200 flex items-center justify-center text-[#333333] font-bold text-sm cursor-pointer hover:scale-110 transition-transform shadow-sm">
@@ -70,7 +75,7 @@ const ProductCard = ({
 			</div>
 
 			{/* Product Details */}
-			<div className="p-6 mt-5">
+			<div className={cn("p-6", colors.length > 0 ? "mt-9" : "mt-5")}>
 				{/* Product Code */}
 				<p className="text-[#DC2626] text-sm font-medium mb-2">
 					{t("Product Code")}: {code}

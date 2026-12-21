@@ -90,29 +90,41 @@ const AddToCartDialog = ({ open, onOpenChange, product }: AddToCartDialogProps) 
 							{t("chooseColor")}
 							{color && <span className="font-normal text-[#6B7280]"> · {getColorName(color, locale)}</span>}
 						</h3>
-						<div className="flex flex-wrap gap-3" role="radiogroup" aria-label={t("chooseColor")}>
+						<div className="flex flex-wrap items-start gap-3" role="radiogroup" aria-label={t("chooseColor")}>
 							{colors.map((c) => {
 								const selected = color?.value === c.value;
+								const name = getColorName(c, locale);
 								return (
 									<button
 										key={c.value}
 										type="button"
 										role="radio"
 										aria-checked={selected}
-										title={getColorName(c, locale)}
 										onClick={() => {
 											setColor(c);
 											setError(null);
 										}}
-										className={cn(
-											"relative w-11 h-11 rounded-full border-2 shadow transition-transform hover:scale-110",
-											selected ? "border-[#232B55] ring-2 ring-[#ffc85b] ring-offset-2" : "border-white"
-										)}
-										style={getColorSwatchStyle(c.value)}
+										className="group flex flex-col items-center gap-1.5 w-16"
 									>
-										{selected && (
-											<Check className="absolute inset-0 m-auto w-5 h-5 text-white drop-shadow-[0_0_2px_rgba(0,0,0,0.8)]" />
-										)}
+										<span
+											className={cn(
+												"relative w-11 h-11 rounded-full border-2 shadow transition-transform group-hover:scale-110",
+												selected ? "border-[#232B55] ring-2 ring-[#ffc85b] ring-offset-2" : "border-white"
+											)}
+											style={getColorSwatchStyle(c.value)}
+										>
+											{selected && (
+												<Check className="absolute inset-0 m-auto w-5 h-5 text-white drop-shadow-[0_0_2px_rgba(0,0,0,0.8)]" />
+											)}
+										</span>
+										<span
+											className={cn(
+												"text-xs text-center leading-tight break-words w-full",
+												selected ? "font-bold text-[#232B55]" : "text-[#333333]"
+											)}
+										>
+											{name}
+										</span>
 									</button>
 								);
 							})}

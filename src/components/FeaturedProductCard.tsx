@@ -103,14 +103,17 @@ const FeaturedProductCard = ({
 
 					{/* Color Options */}
 					{colors.length > 0 && (
-						<div className="flex flex-wrap items-center gap-3 pt-2">
+						<div className="flex flex-wrap items-start gap-2 pt-2">
 							{colors.map((color, index) => (
-								<div
-									key={index}
-									className="w-10 h-10 rounded-full border-2 border-white shadow-lg cursor-pointer hover:scale-110 transition-transform"
-									style={getColorSwatchStyle(color.value)}
-									title={getColorName(color, locale)}
-								/>
+								<div key={index} className="flex flex-col items-center gap-1 w-14">
+									<div
+										className="w-10 h-10 rounded-full border-2 border-white shadow-lg cursor-pointer hover:scale-110 transition-transform"
+										style={getColorSwatchStyle(color.value)}
+									/>
+									<span className="text-xs text-[#333333] text-center leading-tight break-words w-full">
+										{getColorName(color, locale)}
+									</span>
+								</div>
 							))}
 							{additionalColors > 0 && (
 								<div className="w-10 h-10 rounded-full bg-white border-2 border-gray-200 flex items-center justify-center text-[#333333] font-bold text-lg cursor-pointer hover:scale-110 transition-transform shadow-lg">
