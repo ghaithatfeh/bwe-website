@@ -184,7 +184,10 @@ const CartPage = () => {
 			<form onSubmit={handleSubmit} className="flex flex-col gap-4">
 				<h2 className="text-xl font-bold text-[#333333]">{t("deliveryDetails")}</h2>
 				<label className="flex flex-col gap-1">
-					<span className={labelClassName}>{t("fullName")}</span>
+					<span className={labelClassName}>
+						{t("fullName")}
+						<span className="text-red-500"> *</span>
+					</span>
 					<Input
 						className={inputClassName}
 						value={form.customer_name}
@@ -195,7 +198,10 @@ const CartPage = () => {
 					/>
 				</label>
 				<label className="flex flex-col gap-1">
-					<span className={labelClassName}>{t("address")}</span>
+					<span className={labelClassName}>
+						{t("address")}
+						<span className="text-red-500"> *</span>
+					</span>
 					<Textarea
 						className="min-h-[90px] bg-white rounded-2xl focus:border-[#ffc85b] focus-visible:ring-0 py-3"
 						value={form.address}
