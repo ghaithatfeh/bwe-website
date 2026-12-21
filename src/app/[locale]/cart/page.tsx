@@ -15,7 +15,6 @@ import { useProducts } from "@/hooks/useProducts";
 import useSession from "@/hooks/useSession";
 import { supabase } from "@/integrations/supabase/client";
 import { Link, useRouter } from "@/i18n/routing";
-import { formatPhone, normalizePhone } from "@/lib/auth";
 import { lineKey, lineTotal } from "@/lib/cart";
 import { getColorName, getColorSwatchStyle } from "@/lib/colors";
 import { countryName } from "@/lib/countries";
@@ -42,7 +41,7 @@ const CartPage = () => {
 	const { user, loading: sessionLoading } = useSession();
 	const userId = user?.id;
 
-	const [form, setForm] = useState({ customer_name: "", phone: "", address: "", notes: "" });
+	const [form, setForm] = useState({ customer_name: "", address: "", notes: "" });
 	const [error, setError] = useState<string | null>(null);
 	const [placing, setPlacing] = useState(false);
 
@@ -57,7 +56,7 @@ const CartPage = () => {
 		if (!userId) return;
 		supabase
 			.from("profiles")
-			.select("first_name, last_name, phone, address, city, country")
+			.select("first_name, last_name, address, city, country")
 			.eq("id", userId)
 			.single()
 			.then(({ data }) => {
@@ -65,7 +64,6 @@ const CartPage = () => {
 				setForm((f) => ({
 					...f,
 					customer_name: f.customer_name || `${data.first_name} ${data.last_name}`.trim(),
-					phone: f.phone || formatPhone(data.phone),
 					address: f.address || deliveryAddress(data, locale),
 				}));
 			});
@@ -80,19 +78,15 @@ const CartPage = () => {
 
 		const customerName = form.customer_name.trim();
 		const address = form.address.trim();
-		const phone = normalizePhone(form.phone);
-		if (!customerName || !address || !form.phone.trim()) {
+		if (!customerName || !address) {
 			setError(t("fieldsRequired"));
-			return;
-		}
-		if (!phone) {
-			setError(t("invalidPhone"));
 			return;
 		}
 
 		setPlacing(true);
 		setError(null);
-		// Prices are looked up by the database; only ids, colors and box counts are sent.
+		// Prices are looked up by the database; only ids, colors and box counts are
+		// sent. The order gets the account's own phone number.
 		const { data: orderId, error } = await supabase.rpc("place_order", {
 			p_items: items.map((item) => ({
 				product_id: item.productId,
@@ -100,7 +94,6 @@ const CartPage = () => {
 				color: item.color?.value ?? null,
 			})),
 			p_customer_name: customerName,
-			p_phone: phone,
 			p_address: address,
 			p_notes: form.notes.trim(),
 		});
@@ -198,19 +191,6 @@ const CartPage = () => {
 						onChange={update("customer_name")}
 						autoComplete="name"
 						maxLength={200}
-						required
-					/>
-				</label>
-				<label className="flex flex-col gap-1">
-					<span className={labelClassName}>{t("phone")}</span>
-					<Input
-						className={inputClassName}
-						type="tel"
-						value={form.phone}
-						onChange={update("phone")}
-						autoComplete="tel"
-						dir="ltr"
-						maxLength={30}
 						required
 					/>
 				</label>

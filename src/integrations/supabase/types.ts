@@ -360,7 +360,6 @@ export type Database = {
           p_customer_name: string
           p_items: Json
           p_notes?: string
-          p_phone: string
         }
         Returns: number
       }
