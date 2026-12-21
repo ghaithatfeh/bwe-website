@@ -11,7 +11,7 @@ import CodeStep from "./CodeStep";
 import { ErrorMessage, PasswordField, PhoneField } from "./fields";
 
 /**
- * Phone → WhatsApp code → new password. Verifying the code signs the user
+ * Phone → code → new password. Verifying the code signs the user
  * in, which lets them set the password. Also how accounts created before
  * passwords existed get one.
  */
@@ -37,6 +37,7 @@ const ForgotPasswordForm = ({
 	const sendCode = async (toPhone: string): Promise<string | null> => {
 		const { error } = await supabase.auth.signInWithOtp({
 			phone: toPhone,
+			// WhatsApp first; Twilio falls back to SMS.
 			options: { channel: "whatsapp", shouldCreateUser: false },
 		});
 		return error ? authErrorKey(error) : null;

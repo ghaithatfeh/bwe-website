@@ -119,7 +119,7 @@
         },
         "account": {
             "title": "Sign in",
-            "description": "Sign in to your Best World Emballage account with your phone number via WhatsApp."
+            "description": "Sign in to your Best World Emballage account with your phone number and password."
         },
         "profile": {
             "title": "My profile",

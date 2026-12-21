@@ -119,7 +119,7 @@
         },
         "account": {
             "title": "Se connecter",
-            "description": "Connectez-vous à votre compte Best World Emballage avec votre numéro de téléphone via WhatsApp."
+            "description": "Connectez-vous à votre compte Best World Emballage avec votre numéro de téléphone et votre mot de passe."
         },
         "profile": {
             "title": "Mon profil",

@@ -73,7 +73,7 @@ export function authErrorKey(error: AuthError): string {
 			return "invalidPhone";
 		case "invalid_credentials":
 			return "wrongCredentials";
-		// Signed up but never entered the WhatsApp code.
+		// Signed up but never entered the code.
 		case "phone_not_confirmed":
 			return "phoneNotConfirmed";
 		case "user_already_exists":

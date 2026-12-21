@@ -12,7 +12,7 @@ import { ErrorMessage, PasswordField, PhoneField, inputClassName } from "./field
 
 /**
  * Collect name, phone and password, then verify the number with the code
- * sent on WhatsApp. The account can't sign in until the number is verified.
+ * sent to it. The account can't sign in until the number is verified.
  */
 const SignUpForm = ({
 	onModeChange,
@@ -44,6 +44,7 @@ const SignUpForm = ({
 			phone: toPhone,
 			password,
 			options: {
+				// WhatsApp first; Twilio falls back to SMS.
 				channel: "whatsapp",
 				// Becomes their profile name.
 				data: { first_name: firstName.trim(), last_name: lastName.trim() },

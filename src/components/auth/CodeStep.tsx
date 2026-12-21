@@ -9,7 +9,7 @@ import { OTP_LENGTH, OTP_RESEND_SECONDS, authErrorKey } from "@/lib/auth";
 import { ErrorMessage, inputClassName } from "./fields";
 
 /**
- * Enter the code sent on WhatsApp. Rendered right after a code was sent, so
+ * Enter the code sent to the phone. Rendered right after a code was sent, so
  * the resend countdown starts on mount. Once the code is verified the user
  * is signed in and `onVerified` runs.
  */

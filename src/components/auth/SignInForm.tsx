@@ -8,7 +8,7 @@ import { useRouter } from "@/i18n/routing";
 import { type AuthMode, DEFAULT_AFTER_AUTH_PATH, authErrorKey, normalizePhone } from "@/lib/auth";
 import { ErrorMessage, PasswordField, PhoneField } from "./fields";
 
-/** Phone + password. No WhatsApp code: that is only for sign-up and resets. */
+/** Phone + password. No code: that is only for sign-up and resets. */
 const SignInForm = ({
 	onModeChange,
 	next = DEFAULT_AFTER_AUTH_PATH,
