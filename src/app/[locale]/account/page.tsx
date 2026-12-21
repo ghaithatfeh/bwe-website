@@ -4,11 +4,16 @@ import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { AnimatePresence, motion } from "motion/react";
 import AuthLayout from "@/components/auth/AuthLayout";
-import PhoneOtpForm, { type AuthMode } from "@/components/auth/PhoneOtpForm";
+import ForgotPasswordForm from "@/components/auth/ForgotPasswordForm";
+import SignInForm from "@/components/auth/SignInForm";
+import SignUpForm from "@/components/auth/SignUpForm";
 import SocialLogin from "@/components/auth/SocialLogin";
 import useSession from "@/hooks/useSession";
 import { useRouter } from "@/i18n/routing";
-import { DEFAULT_AFTER_AUTH_PATH, safeNextPath } from "@/lib/auth";
+import { type AuthMode, DEFAULT_AFTER_AUTH_PATH, safeNextPath } from "@/lib/auth";
+
+const TITLES = { signin: "signIn", signup: "signUp", forgot: "resetPassword" } as const;
+const SUBTITLES = { signin: "signInSubtitle", signup: "signUpSubtitle", forgot: "resetPasswordSubtitle" } as const;
 
 const AccountPage = () => {
 	const t = useTranslations("Auth");
@@ -23,12 +28,14 @@ const AccountPage = () => {
 		setNext(safeNextPath(new URLSearchParams(window.location.search).get("next")));
 	}, []);
 
+	// Verifying the reset code signs the user in, but they still have to
+	// choose a new password, so the reset form redirects by itself.
 	useEffect(() => {
-		if (user) router.replace(next);
-	}, [user, router, next]);
+		if (user && mode !== "forgot") router.replace(next);
+	}, [user, mode, router, next]);
 
 	return (
-		<AuthLayout title={mode === "signup" ? t("signUp") : t("signIn")}>
+		<AuthLayout title={t(TITLES[mode])}>
 			<AnimatePresence mode="wait" initial={false}>
 				<motion.div
 					key={mode}
@@ -39,12 +46,14 @@ const AccountPage = () => {
 					className="flex flex-col gap-8"
 				>
 					<p className="font-['Baloo_Bhaina_2',Helvetica] text-[#333333] text-base leading-6 text-center">
-						{mode === "signup" ? t("signUpSubtitle") : t("signInSubtitle")}
+						{t(SUBTITLES[mode])}
 					</p>
-					<PhoneOtpForm mode={mode} onModeChange={setMode} next={next} />
+					{mode === "signin" && <SignInForm onModeChange={setMode} next={next} />}
+					{mode === "signup" && <SignUpForm onModeChange={setMode} next={next} />}
+					{mode === "forgot" && <ForgotPasswordForm onModeChange={setMode} next={next} />}
 				</motion.div>
 			</AnimatePresence>
-			<SocialLogin next={next} />
+			{mode !== "forgot" && <SocialLogin next={next} />}
 		</AuthLayout>
 	);
 };
