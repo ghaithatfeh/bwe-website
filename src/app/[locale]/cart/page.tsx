@@ -91,6 +91,8 @@ const CartPage = () => {
 			})),
 			p_address: address,
 			p_notes: form.notes.trim(),
+			// The language of the WhatsApp messages about this order.
+			p_locale: locale,
 		});
 		setPlacing(false);
 
@@ -209,6 +211,7 @@ const CartPage = () => {
 				<Button type="submit" variant="primary" className="h-12" disabled={placing}>
 					{placing ? t("placing") : t("placeOrder")}
 				</Button>
+				<p className="text-xs text-[#6B7280] text-center -mt-1">{t("whatsappUpdates")}</p>
 			</form>
 		);
 	};

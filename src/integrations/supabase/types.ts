@@ -121,6 +121,7 @@ export type Database = {
           created_at: string
           customer_name: string
           id: number
+          locale: string
           notes: string | null
           phone: string
           status: Database["public"]["Enums"]["order_status"]
@@ -133,6 +134,7 @@ export type Database = {
           created_at?: string
           customer_name: string
           id?: never
+          locale?: string
           notes?: string | null
           phone: string
           status?: Database["public"]["Enums"]["order_status"]
@@ -145,6 +147,7 @@ export type Database = {
           created_at?: string
           customer_name?: string
           id?: never
+          locale?: string
           notes?: string | null
           phone?: string
           status?: Database["public"]["Enums"]["order_status"]
@@ -358,6 +361,7 @@ export type Database = {
         Args: {
           p_address: string
           p_items: Json
+          p_locale?: string
           p_notes?: string
         }
         Returns: number

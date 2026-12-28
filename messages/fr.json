@@ -238,6 +238,7 @@
         "address": "Adresse de livraison",
         "notesOptional": "Remarques (facultatif)",
         "placeOrder": "Passer la commande",
+        "whatsappUpdates": "Nous vous enverrons les nouvelles de votre commande sur WhatsApp.",
         "placing": "Envoi de la commande...",
         "fieldsRequired": "Veuillez renseigner votre adresse.",
         "orderError": "Votre commande n'a pas pu être envoyée. Veuillez réessayer.",

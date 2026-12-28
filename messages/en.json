@@ -238,6 +238,7 @@
         "address": "Delivery address",
         "notesOptional": "Notes (optional)",
         "placeOrder": "Place order",
+        "whatsappUpdates": "We'll send updates about your order on WhatsApp.",
         "placing": "Placing order...",
         "fieldsRequired": "Please fill in your address.",
         "orderError": "We couldn't place your order. Please try again.",
