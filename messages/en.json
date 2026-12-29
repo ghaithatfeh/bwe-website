@@ -246,6 +246,7 @@
         "myOrders": "My orders",
         "noOrders": "You haven't placed any orders yet.",
         "orderNumber": "Order #{id}",
+        "showDetails": "Show details",
         "boxesCount": "{count, plural, one {# box} other {# boxes}}",
         "priceToConfirm": "Price to be confirmed"
     },

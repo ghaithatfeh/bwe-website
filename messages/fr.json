@@ -246,6 +246,7 @@
         "myOrders": "Mes commandes",
         "noOrders": "Vous n'avez encore passé aucune commande.",
         "orderNumber": "Commande n°{id}",
+        "showDetails": "Afficher les détails",
         "boxesCount": "{count, plural, one {# carton} other {# cartons}}",
         "priceToConfirm": "Prix à confirmer"
     },

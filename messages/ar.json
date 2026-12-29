@@ -245,6 +245,7 @@
         "myOrders": "طلباتي",
         "noOrders": "لم تقم بأي طلب بعد.",
         "orderNumber": "الطلب رقم {id}",
+        "showDetails": "عرض التفاصيل",
         "boxesCount": "{count, plural, one {كرتونة واحدة} two {كرتونتان} few {# كراتين} many {# كرتونة} other {# كرتونة}}",
         "priceToConfirm": "السعر قيد التأكيد"
     },

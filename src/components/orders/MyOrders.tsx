@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
+import OrderDetailsDialog from "@/components/orders/OrderDetailsDialog";
 import { supabase } from "@/integrations/supabase/client";
-import { getColorName, normalizeColors } from "@/lib/colors";
 import { ORDER_STATUS_CLASSES, type OrderWithItems } from "@/lib/orders";
 import { formatPrice } from "@/lib/price";
 import { cn } from "@/lib/utils";
@@ -20,6 +20,7 @@ const MyOrders = () => {
 			.from("orders")
 			.select("*, order_items(*)")
 			.order("created_at", { ascending: false })
+			.order("id", { referencedTable: "order_items", ascending: true })
 			.then(({ data, error }) => {
 				if (error) console.error("Orders error:", error);
 				setOrders((data as OrderWithItems[] | null) ?? []);
@@ -52,23 +53,12 @@ const MyOrders = () => {
 									{tStatus(order.status)}
 								</span>
 							</div>
-							<ul className="text-sm text-[#6B7280] flex flex-col gap-0.5">
-								{order.order_items.map((item) => {
-									const [color] = normalizeColors(item.color ? [item.color] : []);
-									return (
-										<li key={item.id} className="flex justify-between gap-2">
-											<span className="min-w-0 truncate">
-												{item[`title_${locale}`]}
-												{color && ` · ${getColorName(color, locale)}`}
-											</span>
-											<span className="shrink-0">{t("boxesCount", { count: item.quantity })}</span>
-										</li>
-									);
-								})}
-							</ul>
-							<p className="text-end font-bold text-[#232B55]">
-								{order.total != null ? formatPrice(order.total, locale) : t("priceToConfirm")}
-							</p>
+							<div className="flex items-center justify-between gap-2">
+								<p className="font-bold text-[#232B55]">
+									{order.total != null ? formatPrice(order.total, locale) : t("priceToConfirm")}
+								</p>
+								<OrderDetailsDialog order={order} date={dateFormat.format(new Date(order.created_at))} />
+							</div>
 						</li>
 					))}
 				</ul>
