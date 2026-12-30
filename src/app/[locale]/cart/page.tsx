@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
 import { useCart } from "@/context/CartContext";
+import { useShowPrices } from "@/context/ShowPricesContext";
 import { useProducts } from "@/hooks/useProducts";
 import useSession from "@/hooks/useSession";
 import { supabase } from "@/integrations/supabase/client";
@@ -35,6 +36,7 @@ const CartPage = () => {
 	const locale = useLocale() as "en" | "ar" | "fr";
 	const router = useRouter();
 	const { items, hydrated, subtotal, hasPriceOnRequest, setQuantity, remove, clear, reconcile } = useCart();
+	const showPrices = useShowPrices();
 	const { products, loading: productsLoading } = useProducts();
 	const { user, loading: sessionLoading } = useSession();
 	const userId = user?.id;
@@ -143,17 +145,23 @@ const CartPage = () => {
 								</p>
 							)}
 							<p className="text-sm text-[#6B7280]">
-								{item.price != null
-									? t("pricePerBox", { price: formatPrice(item.price, locale) })
-									: t("priceOnRequest")}
-								{" · "}
+								{showPrices && (
+									<>
+										{item.price != null
+											? t("pricePerBox", { price: formatPrice(item.price, locale) })
+											: t("priceOnRequest")}
+										{" · "}
+									</>
+								)}
 								{t("pcsPerBox", { count: item.quantity_box })}
 							</p>
 							<div className="flex flex-wrap items-center justify-between gap-3">
 								<QuantityStepper value={item.quantity} onChange={(q) => setQuantity(key, q)} />
-								<p className="font-bold text-[#232B55]">
-									{total != null ? formatPrice(total, locale) : t("priceOnRequest")}
-								</p>
+								{showPrices && (
+									<p className="font-bold text-[#232B55]">
+										{total != null ? formatPrice(total, locale) : t("priceOnRequest")}
+									</p>
+								)}
 							</div>
 						</div>
 					</li>
@@ -237,20 +245,22 @@ const CartPage = () => {
 								{renderItems()}
 							</Card>
 							<Card className="bg-[#fffcf5] rounded-[30px] p-6 md:p-8 shadow-lg flex flex-col gap-6 lg:sticky lg:top-6">
-								<div className="flex flex-col gap-2">
-									<div className="flex items-center justify-between text-lg">
-										<span className="text-[#333333]">{t("subtotal")}</span>
-										<span className="font-bold text-[#232B55]">
-											{items.every((item) => item.price == null)
-												? t("priceOnRequest")
-												: formatPrice(subtotal, locale)}
-										</span>
+								{showPrices && (
+									<div className="flex flex-col gap-2 border-b pb-6">
+										<div className="flex items-center justify-between text-lg">
+											<span className="text-[#333333]">{t("subtotal")}</span>
+											<span className="font-bold text-[#232B55]">
+												{items.every((item) => item.price == null)
+													? t("priceOnRequest")
+													: formatPrice(subtotal, locale)}
+											</span>
+										</div>
+										{hasPriceOnRequest && (
+											<p className="text-sm text-[#6B7280]">{t("priceOnRequestNote")}</p>
+										)}
 									</div>
-									{hasPriceOnRequest && (
-										<p className="text-sm text-[#6B7280]">{t("priceOnRequestNote")}</p>
-									)}
-								</div>
-								<div className="border-t pt-6">{renderCheckout()}</div>
+								)}
+								{renderCheckout()}
 							</Card>
 						</div>
 					)}

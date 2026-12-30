@@ -11,6 +11,7 @@ import { useState } from "react";
 import { ChevronLeft, ChevronRight, X, Phone, Mail } from "lucide-react";
 import { Product } from "@/types/product";
 import { getColorName, getColorSwatchStyle, normalizeColors } from "@/lib/colors";
+import { useShowPrices } from "@/context/ShowPricesContext";
 import { formatPrice } from "@/lib/price";
 import AddToCartButton from "@/components/cart/AddToCartButton";
 
@@ -29,6 +30,7 @@ const ProductDetailsDialog = ({
 }: ProductDetailsDialogProps) => {
 	const t = useTranslations();
 	const locale = useLocale();
+	const showPrices = useShowPrices();
 	const isRTL = locale === "ar";
 	const [selectedImageIndex, setSelectedImageIndex] = useState(0);
 
@@ -128,7 +130,7 @@ const ProductDetailsDialog = ({
 					</p>
 
 					{/* Product Price */}
-					{product.price != null && (
+					{showPrices && product.price != null && (
 						<p className="text-[#232B55] text-2xl font-bold">
 							{t("Price")}: {formatPrice(product.price, currentLocale)}
 						</p>

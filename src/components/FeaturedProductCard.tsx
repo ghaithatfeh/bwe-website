@@ -2,6 +2,7 @@
 
 import { Card } from "@/components/ui/card";
 import { getColorName, getColorSwatchStyle, type ProductColor } from "@/lib/colors";
+import { useShowPrices } from "@/context/ShowPricesContext";
 import { formatPrice } from "@/lib/price";
 import { useLocale, useTranslations } from "next-intl";
 import AddToCartButton from "@/components/cart/AddToCartButton";
@@ -39,6 +40,7 @@ const FeaturedProductCard = ({
 }: FeaturedProductCardProps) => {
 	const t = useTranslations();
 	const locale = useLocale();
+	const showPrices = useShowPrices();
 
 	return (
 		<Card 
@@ -75,7 +77,7 @@ const FeaturedProductCard = ({
 					</h3>
 
 					{/* Product Price */}
-					{price != null && (
+					{showPrices && price != null && (
 						<p className="text-[#232B55] text-xl font-bold mb-3">
 							{formatPrice(price, locale)}
 						</p>
