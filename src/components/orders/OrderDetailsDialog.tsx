@@ -10,7 +10,6 @@ import {
 	DialogTrigger,
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import { useShowPrices } from "@/context/ShowPricesContext";
 import { getColorName, getColorSwatchStyle, normalizeColors } from "@/lib/colors";
 import type { OrderWithItems } from "@/lib/orders";
 import { formatPrice } from "@/lib/price";
@@ -21,17 +20,16 @@ interface OrderDetailsDialogProps {
 	date: string;
 }
 
-/** "Show details" button that opens an order's items, and prices unless they are hidden. */
+/** "Show details" button that opens an order's items and prices. */
 const OrderDetailsDialog = ({ order, date }: OrderDetailsDialogProps) => {
 	const t = useTranslations("Cart");
 	const locale = useLocale() as "en" | "ar" | "fr";
-	const showPrices = useShowPrices();
 	const orderNumber = t("orderNumber", { id: order.id });
 
 	return (
 		<Dialog>
 			<DialogTrigger asChild>
-				<Button variant="outline" className="ms-auto rounded-full" aria-label={`${t("showDetails")}, ${orderNumber}`}>
+				<Button variant="outline" className="rounded-full" aria-label={`${t("showDetails")}, ${orderNumber}`}>
 					{t("showDetails")}
 				</Button>
 			</DialogTrigger>
@@ -54,13 +52,11 @@ const OrderDetailsDialog = ({ order, date }: OrderDetailsDialogProps) => {
 								<div className="flex-1 min-w-0 flex flex-col gap-0.5 text-sm text-[#6B7280]">
 									<div className="flex items-start justify-between gap-3">
 										<p className="min-w-0 font-semibold text-[#333333] leading-tight">{item[`title_${locale}`]}</p>
-										{showPrices && (
-											<p className="shrink-0 font-semibold text-[#232B55]">
-												{item.unit_price != null
-													? formatPrice(item.unit_price * item.quantity, locale)
-													: t("priceToConfirm")}
-											</p>
-										)}
+										<p className="shrink-0 font-semibold text-[#232B55]">
+											{item.unit_price != null
+												? formatPrice(item.unit_price * item.quantity, locale)
+												: t("priceToConfirm")}
+										</p>
 									</div>
 									<p className="text-xs text-[#DC2626] font-medium">{item.product_code}</p>
 									{color && (
@@ -74,8 +70,7 @@ const OrderDetailsDialog = ({ order, date }: OrderDetailsDialogProps) => {
 									)}
 									<p>
 										{t("boxesCount", { count: item.quantity })}
-										{showPrices &&
-											item.unit_price != null &&
+										{item.unit_price != null &&
 											` × ${t("pricePerBox", { price: formatPrice(item.unit_price, locale) })}`}
 									</p>
 									<p className="text-xs">{t("pcsPerBox", { count: item.quantity_box })}</p>
@@ -84,12 +79,10 @@ const OrderDetailsDialog = ({ order, date }: OrderDetailsDialogProps) => {
 						);
 					})}
 				</ul>
-				{showPrices && (
-					<p className="flex items-center justify-between gap-2 font-bold text-[#232B55]">
-						<span className="text-[#333333]">{t("total")}</span>
-						{order.total != null ? formatPrice(order.total, locale) : t("priceToConfirm")}
-					</p>
-				)}
+				<p className="flex items-center justify-between gap-2 font-bold text-[#232B55]">
+					<span className="text-[#333333]">{t("total")}</span>
+					{order.total != null ? formatPrice(order.total, locale) : t("priceToConfirm")}
+				</p>
 			</DialogContent>
 		</Dialog>
 	);

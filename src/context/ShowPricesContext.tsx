@@ -25,5 +25,8 @@ export const ShowPricesProvider = ({ children }: { children: React.ReactNode }) 
 	return <ShowPricesContext.Provider value={showPrices}>{children}</ShowPricesContext.Provider>;
 };
 
-/** Whether prices may be displayed. Check it wherever a price is rendered. */
+/**
+ * Whether catalog and cart prices may be displayed. Customers always see the
+ * prices of orders they have placed, so those don't check it.
+ */
 export const useShowPrices = () => useContext(ShowPricesContext);
