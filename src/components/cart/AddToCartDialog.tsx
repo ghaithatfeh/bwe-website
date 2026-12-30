@@ -14,6 +14,7 @@ import {
 import { Button } from "@/components/ui/button";
 import QuantityStepper from "@/components/cart/QuantityStepper";
 import { useCart } from "@/context/CartContext";
+import { useShowPrices } from "@/context/ShowPricesContext";
 import { Link } from "@/i18n/routing";
 import { getColorName, getColorSwatchStyle, normalizeColors, type ProductColor } from "@/lib/colors";
 import { formatPrice } from "@/lib/price";
@@ -30,6 +31,7 @@ const AddToCartDialog = ({ open, onOpenChange, product }: AddToCartDialogProps) 
 	const t = useTranslations("Cart");
 	const locale = useLocale() as "en" | "ar" | "fr";
 	const { add } = useCart();
+	const showPrices = useShowPrices();
 
 	const colors = normalizeColors(product.colors);
 	const [color, setColor] = useState<ProductColor | null>(null);
@@ -75,11 +77,13 @@ const AddToCartDialog = ({ open, onOpenChange, product }: AddToCartDialogProps) 
 						<DialogDescription className="text-[#DC2626] text-sm font-medium">
 							{product.code}
 						</DialogDescription>
-						<p className="text-[#232B55] font-bold">
-							{product.price != null
-								? t("pricePerBox", { price: formatPrice(product.price, locale) })
-								: t("priceOnRequest")}
-						</p>
+						{showPrices && (
+							<p className="text-[#232B55] font-bold">
+								{product.price != null
+									? t("pricePerBox", { price: formatPrice(product.price, locale) })
+									: t("priceOnRequest")}
+							</p>
+						)}
 						<p className="text-sm text-[#6B7280]">{t("pcsPerBox", { count: product.quantity_box })}</p>
 					</div>
 				</DialogHeader>
@@ -137,12 +141,14 @@ const AddToCartDialog = ({ open, onOpenChange, product }: AddToCartDialogProps) 
 						<h3 className="font-bold text-[#333333]">{t("boxes")}</h3>
 						<QuantityStepper value={quantity} onChange={setQuantity} />
 					</div>
-					<div className="text-end">
-						<p className="text-sm text-[#6B7280]">{t("total")}</p>
-						<p className="text-xl font-bold text-[#232B55]">
-							{product.price != null ? formatPrice(product.price * quantity, locale) : t("priceOnRequest")}
-						</p>
-					</div>
+					{showPrices && (
+						<div className="text-end">
+							<p className="text-sm text-[#6B7280]">{t("total")}</p>
+							<p className="text-xl font-bold text-[#232B55]">
+								{product.price != null ? formatPrice(product.price * quantity, locale) : t("priceOnRequest")}
+							</p>
+						</div>
+					)}
 				</div>
 
 				{error && (

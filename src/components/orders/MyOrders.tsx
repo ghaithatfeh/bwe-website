@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import OrderDetailsDialog from "@/components/orders/OrderDetailsDialog";
+import { useShowPrices } from "@/context/ShowPricesContext";
 import { supabase } from "@/integrations/supabase/client";
 import { ORDER_STATUS_CLASSES, type OrderWithItems } from "@/lib/orders";
 import { formatPrice } from "@/lib/price";
@@ -13,6 +14,7 @@ const MyOrders = () => {
 	const t = useTranslations("Cart");
 	const tStatus = useTranslations("OrderStatus");
 	const locale = useLocale() as "en" | "ar" | "fr";
+	const showPrices = useShowPrices();
 	const [orders, setOrders] = useState<OrderWithItems[] | null>(null);
 
 	useEffect(() => {
@@ -54,9 +56,11 @@ const MyOrders = () => {
 								</span>
 							</div>
 							<div className="flex items-center justify-between gap-2">
-								<p className="font-bold text-[#232B55]">
-									{order.total != null ? formatPrice(order.total, locale) : t("priceToConfirm")}
-								</p>
+								{showPrices && (
+									<p className="font-bold text-[#232B55]">
+										{order.total != null ? formatPrice(order.total, locale) : t("priceToConfirm")}
+									</p>
+								)}
 								<OrderDetailsDialog order={order} date={dateFormat.format(new Date(order.created_at))} />
 							</div>
 						</li>
